@@ -48,7 +48,6 @@
     hplip
     libnotify
     lshw
-    neofetch
     patchelf
     pkg-config
     qrencode
@@ -59,8 +58,8 @@
     xclip
     xdo
     xdotool
-    xorg.setxkbmap
-    xorg.xev
+    setxkbmap
+    xev
     xz
     zip
 

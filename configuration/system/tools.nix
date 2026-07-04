@@ -26,7 +26,7 @@
     tree
     xclip
     xdotool
-    xorg.xev
+    xev
     xz
     zip unzip
   ];

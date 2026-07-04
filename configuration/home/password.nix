@@ -3,7 +3,7 @@
     # pkgs.krunner-pass
     # pkgs.wl-clipboard
     pkgs.bitwarden-cli
-    pkgs.bitwarden-desktop
+    # pkgs.bitwarden-desktop
   ];
   programs.password-store = {
     enable = false;

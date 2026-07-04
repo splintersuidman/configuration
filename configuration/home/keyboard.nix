@@ -1,7 +1,7 @@
 { pkgs, ... }:
 let
   sleep = "${pkgs.coreutils}/bin/sleep";
-  setxkbmap = "${pkgs.xorg.setxkbmap}/bin/setxkbmap";
+  setxkbmap = "${pkgs.setxkbmap}/bin/setxkbmap";
   setxkbmapCommand = "${setxkbmap} -option compose:ralt";
 in {
   imports = [ ../../modules/home/kmonad.nix ];

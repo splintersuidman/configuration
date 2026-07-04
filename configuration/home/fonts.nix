@@ -21,7 +21,7 @@ in {
   imports = [ ./fonts/iosevka.nix ];
 
   home.packages = with pkgs; [
-    charis-sil
+    charis
     charter
     cooper-hewitt
     crimson

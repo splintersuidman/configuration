@@ -8,6 +8,7 @@ let home = config.home.homeDirectory; in
     dataHome = "${home}/.local/share";
     userDirs = {
       enable = true;
+      setSessionVariables = true;
       desktop = "${home}/Desktop";
       documents = "${home}/Documents";
       download = "${home}/Downloads";

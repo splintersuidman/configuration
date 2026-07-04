@@ -4,7 +4,6 @@ in {
   programs.cosmic-applibrary.enable = true;
   programs.cosmic-edit.enable = false;
   programs.cosmic-ext-tweaks.enable = true;
-  programs.cosmic-manager.enable = true;
   programs.cosmic-files = {
     enable = true;
     settings = {
