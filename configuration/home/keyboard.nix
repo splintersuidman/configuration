@@ -3,6 +3,30 @@ let
   sleep = "${pkgs.coreutils}/bin/sleep";
   setxkbmap = "${pkgs.setxkbmap}/bin/setxkbmap";
   setxkbmapCommand = "${setxkbmap} -option compose:ralt";
+
+  nuphy-shared = ''
+    (defsrc
+      esc  f1   f2   f3   f4   f5   f6   f7   f8   f9   f10  f11  f12  ins  del
+      grv  1    2    3    4    5    6    7    8    9    0    -    =    bspc home
+      tab  q    w    e    r    t    y    u    i    o    p    [    ]    \    end
+      caps a    s    d    f    g    h    j    k    l    ;    '    ret       pgup
+      lsft      z    x    c    v    b    n    m    ,    .    /    rsft up   pgdn
+      lctl lmet lalt           spc                 ralt      menu rctl left down rght)
+
+    (defalias
+      ;; xcape-like key: escape when tapped, control when hold.
+      xcp (tap-hold-next-release 400 esc ctl)
+      ;; Return when tapped, control when hold.
+      rct (tap-hold-next-release 400 ret ctl))
+
+    (deflayer qwerty
+      esc  f1   f2   f3   f4   f5   f6   f7   f8   f9   f10  f11  f12  ins  del
+      grv  1    2    3    4    5    6    7    8    9    0    -    =    bspc home
+      tab  q    w    e    r    t    y    u    i    o    p    [    ]    \    end
+      @xcp a    s    d    f    g    h    j    k    l    ;    '    @rct      pgup
+      lsft      z    x    c    v    b    n    m    ,    .    /    rsft up   pgdn
+      lctl lmet lalt           spc                 ralt      menu rctl left down rght)
+  '';
 in {
   imports = [ ../../modules/home/kmonad.nix ];
 
@@ -106,6 +130,41 @@ in {
               @xcp  A    S    D    F    G    H    J    K    L    :    "    @rct
               XX         Z    X    C    V    B    N    M    <    >    ?    XX             up
               lctl  lmet lalt           spc                 ralt      menu rctl      left down rght)
+
+          '';
+        };
+
+      nuphy-wired =
+        let device = "/dev/input/by-id/usb-NuPhy_Node_75_HP_NuPhy_Keybord_0720-if01-event-kbd";
+        in {
+          enable = true;
+          inherit device;
+          config = ''
+            (defcfg
+              input (device-file "${device}" :ignore-missing true)
+              output (uinput-sink "KMonad Nuphy Node"
+                "${sleep} 1 && ${setxkbmapCommand}")
+
+              fallthrough false)
+
+            ${nuphy-shared}
+          '';
+        };
+
+      nuphy-wireless =
+        let device = "/dev/input/by-id/usb-NuPhy_Node_75_HP_Dongle_NuPhy_Keybord_0720-if01-event-kbd";
+        in {
+          enable = true;
+          inherit device;
+          config = ''
+            (defcfg
+              input (device-file "${device}" :ignore-missing true)
+              output (uinput-sink "KMonad Nuphy Node Wireless"
+                "${sleep} 1 && ${setxkbmapCommand}")
+
+              fallthrough false)
+
+            ${nuphy-shared}
           '';
         };
     };
