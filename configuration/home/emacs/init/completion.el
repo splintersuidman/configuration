@@ -14,6 +14,8 @@
   :after general
   :custom
   (enable-recursive-minibuffers t)
+  :config
+  (evil-set-initial-state 'minibuffer-mode 'insert)
   :general
   (:keymaps 'minibuffer-mode-map
    "C-u" 'delete-minibuffer-contents))
